@@ -1,5 +1,5 @@
 {
-  "name": "Leul Dereje — Premier Real Estate Strategist & Consultant",
+  "name": "Leul Dereje — Real Estate Advisory",
   "short_name": "Leul Dereje",
   "icons": [
     {
@@ -18,7 +18,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#121316",
-  "background_color": "#0d0e11",
+  "theme_color": "#13315C",
+  "background_color": "#FFFFFF",
   "display": "standalone"
 }

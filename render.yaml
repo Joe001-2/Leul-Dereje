@@ -6,6 +6,11 @@ services:
     buildCommand: npm install
     startCommand: node server.js
     autoDeploy: true
+    domains:
+      - leuldreje.com
+      - www.leuldreje.com
     envVars:
       - key: NODE_VERSION
         value: 20.0.0
+      - key: PUBLIC_SITE_URL
+        value: https://leuldreje.com
