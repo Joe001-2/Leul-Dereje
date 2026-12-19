@@ -116,11 +116,11 @@
           <span class="eyebrow">Addis Ababa · Real Estate Advisory</span>
           <h1>Real-estate strategy, JV structuring, and sales turnaround in Addis Ababa.</h1>
           <p class="lead">
-            I advise landowners, property developers, and institutional investors when urban land sits underutilized, designs miss buyer demand, or pre-sales stall. Since 2015, I have guided 17 developers across 32 developments and 473,000 m² in Ethiopia.
+            I advise landowners, property developers, and institutional investors when urban land sits underutilized, designs miss buyer demand, or pre-sales stall. Since 2015, I have guided 17 developers across 32 developments and 473,113 m² in Ethiopia.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="booking.html">Book a 30-minute call</a>
-            <a class="btn btn--secondary" href="#selected-work">See selected work</a>
+            <a class="btn btn--secondary" href="projects-showcase.html">See selected work</a>
           </div>
           <div class="hero__direct">
             <span>Direct inquiries: <a href="tel:+251911749499">+251 911 74 94 99</a></span>
@@ -159,16 +159,113 @@
             <p class="stat__context">Ethiopian real-estate developers, share companies, and private institutional landholders represented.</p>
           </div>
           <div class="stat">
-            <span class="stat__value">473,000 m²</span>
-            <span class="stat__label">Gross floor area</span>
+            <span class="stat__value">473,113 m²</span>
+            <span class="stat__label">Total floor area</span>
             <p class="stat__context">Cumulative built-up space reviewed under spatial optimization, financial feasibility, and commercial rollout mandates.</p>
           </div>
           <div class="stat">
-            <span class="stat__value">600M+ ETB</span>
-            <span class="stat__label">Launch sales in 6 months</span>
-            <p class="stat__context">Verified off-plan sales contracted during the initial six-month rollout of the Elilta Real Estate flagship launch.</p>
+            <span class="stat__value">1.0B+ ETB</span>
+            <span class="stat__label">30-day grand sales campaign</span>
+            <p class="stat__context">Recorded sales generated with the counter management task force during the OVID Real Estate sprint.</p>
           </div>
         </div>
+
+        <script>
+          (function () {
+            var strip = document.querySelector('.stat-strip');
+            if (!strip) return;
+
+            var values = strip.querySelectorAll('.stat__value');
+            if (!values.length) return;
+
+            var reduceMotion = window.matchMedia
+              ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              : false;
+            var canObserve = 'IntersectionObserver' in window;
+            var DURATION = 1500;
+
+            function parse(el) {
+              var text = el.textContent.trim();
+              var match = text.match(/^(\D*?)([\d,]+)(.*)$/);
+              if (!match) return null;
+
+              var digits = match[2].replace(/,/g, '');
+              var target = parseInt(digits, 10);
+              if (!isFinite(target)) return null;
+
+              return {
+                prefix: match[1],
+                target: target,
+                suffix: match[3],
+                grouped: match[2].indexOf(',') !== -1
+              };
+            }
+
+            function format(value, grouped) {
+              var rounded = Math.round(value);
+              return grouped ? rounded.toLocaleString('en-US') : String(rounded);
+            }
+
+            function render(el, data, value) {
+              el.textContent = data.prefix + format(value, data.grouped) + data.suffix;
+            }
+
+            function count(el, data) {
+              var start = null;
+
+              function frame(now) {
+                if (start === null) start = now;
+                var progress = Math.min((now - start) / DURATION, 1);
+                var eased = 1 - Math.pow(1 - progress, 3);
+
+                render(el, data, data.target * eased);
+
+                if (progress < 1) {
+                  requestAnimationFrame(frame);
+                } else {
+                  render(el, data, data.target);
+                }
+              }
+
+              requestAnimationFrame(frame);
+            }
+
+            values.forEach(function (el, index) {
+              var data = parse(el);
+              if (!data) return;
+
+              var finalText = el.textContent.trim();
+
+              // Keep the settled figure available to assistive tech while the
+              // visible value counts up frame by frame.
+              var audible = document.createElement('span');
+              audible.className = 'visually-hidden';
+              audible.textContent = finalText;
+              el.setAttribute('aria-hidden', 'true');
+              el.parentNode.insertBefore(audible, el.nextSibling);
+
+              if (reduceMotion || !canObserve) {
+                render(el, data, data.target);
+                return;
+              }
+
+              render(el, data, 0);
+
+              var observer = new IntersectionObserver(function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                  if (!entries[i].isIntersecting) continue;
+                  observer.disconnect();
+                  window.setTimeout(function () {
+                    count(el, data);
+                  }, index * 90);
+                  return;
+                }
+              }, { threshold: 0.45 });
+
+              observer.observe(el.parentNode);
+            });
+          })();
+        </script>
 
         <div class="client-strip">
           <h3 class="client-strip__heading">Selected developers and property companies advised</h3>
@@ -267,26 +364,14 @@
         <div class="section-header">
           <span class="eyebrow">Practice areas</span>
           <h2 id="services-heading">Advisory services</h2>
-          <p class="lead">Focused interventions for landowners, real-estate developers, and institutional investors across five practice areas.</p>
+          <p class="lead">Focused interventions for landowners, real-estate developers, and institutional investors across eleven real-estate specializations.</p>
         </div>
 
         <div class="service-list">
           <article class="service-item">
             <div class="service-item__head">
               <span class="service-item__index">01</span>
-              <h3>Development feasibility &amp; financial modeling</h3>
-            </div>
-            <div class="service-item__body">
-              <p><strong>Outcome:</strong> Quantify construction economics, cash-flow timelines, and ETB inflation or FX sensitivity before breaking ground.</p>
-              <p class="service-item__who"><strong>Who this is for:</strong> Landowners and developers validating whether a planned project is commercially viable.</p>
-              <span class="service-item__terms"></span>
-            </div>
-          </article>
-
-          <article class="service-item">
-            <div class="service-item__head">
-              <span class="service-item__index">02</span>
-              <h3>Joint-venture (JV) deal structuring</h3>
+              <h3>Joint Venture</h3>
             </div>
             <div class="service-item__body">
               <p><strong>Outcome:</strong> Structure equitable land-for-units and co-development terms backed by municipal lease verification and partner vetting.</p>
@@ -297,12 +382,24 @@
 
           <article class="service-item">
             <div class="service-item__head">
-              <span class="service-item__index">03</span>
-              <h3>Architectural &amp; floorplate optimization</h3>
+              <span class="service-item__index">02</span>
+              <h3>Strategic Investment</h3>
             </div>
             <div class="service-item__body">
-              <p><strong>Outcome:</strong> Convert inefficient circulation space into marketable square meters and align apartment mix with buyer absorption data.</p>
-              <p class="service-item__who"><strong>Who this is for:</strong> Developers with completed concept drawings seeking higher commercial revenue per floor.</p>
+              <p><strong>Outcome:</strong> Frame capital deployment around yield risk, off-market allocations, and phased exit assumptions.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Domestic and diaspora investors allocating capital to Ethiopian property.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">03</span>
+              <h3>Design</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Align massing, floorplates, and unit mix with buyer absorption data and net-to-gross saleable efficiency.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Developers with concept drawings seeking higher commercial revenue per floor.</p>
               <span class="service-item__terms"></span>
             </div>
           </article>
@@ -310,11 +407,11 @@
           <article class="service-item">
             <div class="service-item__head">
               <span class="service-item__index">04</span>
-              <h3>Commercial turnaround &amp; sales velocity</h3>
+              <h3>Construction</h3>
             </div>
             <div class="service-item__body">
-              <p><strong>Outcome:</strong> Restart stalled off-plan sales by rebuilding payment milestone tiers, sales governance, and diaspora distribution channels.</p>
-              <p class="service-item__who"><strong>Who this is for:</strong> Multi-tower or mixed-use developments experiencing slow buyer commitments mid-construction.</p>
+              <p><strong>Outcome:</strong> Benchmark contractors, audit milestones, and keep budget and quality aligned from excavation to handover.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Developers delivering multi-tower or phased projects.</p>
               <span class="service-item__terms"></span>
             </div>
           </article>
@@ -322,155 +419,101 @@
           <article class="service-item">
             <div class="service-item__head">
               <span class="service-item__index">05</span>
-              <h3>Institutional &amp; diaspora acquisition due diligence</h3>
+              <h3>Finishing</h3>
             </div>
             <div class="service-item__body">
-              <p><strong>Outcome:</strong> Verify developer delivery capability, municipal permit status, and true fair-market unit pricing prior to capital commitment.</p>
-              <p class="service-item__who"><strong>Who this is for:</strong> Diaspora syndicates, family offices, and corporate buyers evaluating multi-unit allocations or land.</p>
+              <p><strong>Outcome:</strong> Match specifications to target buyer expectations and pricing tiers before fit-out commitments are made.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Developers positioning residential or mixed-use product at a defined price band.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">06</span>
+              <h3>Material Selection</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Source and specify imported and local materials against durability, lead time, and cost targets.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Project teams balancing finish quality with procurement reality.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">07</span>
+              <h3>Liaising</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Navigate municipal lease title verification, zoning permits, and regulatory approvals with clear documentation.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Landowners and developers moving through Addis Ababa municipal processes.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">08</span>
+              <h3>Company Structuring / Administration</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Set reporting lines, operating procedures, and cross-functional staffing for a functioning development company.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> New developers and family businesses formalizing real-estate operations.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">09</span>
+              <h3>Financing</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Design staged presale schedules, milestone escrow mechanics, and syndicate funding plans.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Developers funding construction through off-plan sales or partner capital.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">10</span>
+              <h3>Marketing &amp; Sales</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Rebuild pricing architecture, sales governance, and diaspora distribution to restart stalled absorption.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Multi-tower or mixed-use developments with slow buyer commitments.</p>
+              <span class="service-item__terms"></span>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <div class="service-item__head">
+              <span class="service-item__index">11</span>
+              <h3>Research</h3>
+            </div>
+            <div class="service-item__body">
+              <p><strong>Outcome:</strong> Benchmark price per square metre, supply pipelines, and absorption scenarios before committing capital.</p>
+              <p class="service-item__who"><strong>Who this is for:</strong> Investors and developers validating a neighborhood or asset class.</p>
               <span class="service-item__terms"></span>
             </div>
           </article>
         </div>
 
-        <aside class="scope-note" aria-label="Engagement fit criteria">
-          <strong>Not a fit for:</strong> Single-unit retail apartment brokerage, projects outside Ethiopia, or exploratory requests without an identified land parcel, mandate, or primary decision-maker.
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--subtle" id="selected-work" aria-labelledby="selected-work-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Selected work</span>
-          <h2 id="selected-work-heading">Documented project outcomes</h2>
-          <p class="lead">Specific interventions across commercial sales sprints, shareholder mediation, and mixed-use tower structuring in Addis Ababa.</p>
-        </div>
-
-        <div class="case-grid">
-          <article class="case-card">
-            <div class="case-card__top">
-              <span class="case-card__meta">Metropolitan Corridor, Addis Ababa · 67,500 m² GFA</span>
-              <h3>Elilta Real Estate — Commercial &amp; Residential Hub</h3>
-              <dl class="case-card__dl">
-                <div class="case-card__row">
-                  <dt>Context</dt>
-                  <dd>Large multi-hectare mixed residential apartments and retail space entering a competitive Addis Ababa corridor.</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Challenge</dt>
-                  <dd>Generating early off-plan buyer absorption across high inventory volume to fund phased delivery.</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Action</dt>
-                  <dd>Rebuilt the sales pipeline, structured milestone-linked buyer incentives, and organized US and European diaspora sales outreach.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="case-card__outcome">
-              <strong>Outcome:</strong> Over 600M ETB in verified signed contracts closed within the initial 6 months of rollout.
-            </div>
-          </article>
-
-          <article class="case-card">
-            <div class="case-card__top">
-              <span class="case-card__meta">Historic Arada District, Addis Ababa · Multi-Level Retail</span>
-              <h3>Arada Atekilt Tera S.C. — Commercial Center</h3>
-              <dl class="case-card__dl">
-                <div class="case-card__row">
-                  <dt>Context</dt>
-                  <dd>Completed prime multi-story commercial center co-owned by 106 share company members. [NEEDS INPUT: year &amp; engagement duration]</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Challenge</dt>
-                  <dd>Deadlocked shareholder disputes over how to fairly value high-footfall street-level shops against upper-floor units.</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Action</dt>
-                  <dd>Created a mathematical valuation model weighing foot traffic, facade exposure, and unit area, followed by structured shareholder mediation.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="case-card__outcome">
-              <strong>Outcome:</strong> Achieved 100% unanimous agreement across all 106 shareholders without litigation, clearing immediate retail occupancy.
-            </div>
-          </article>
-
-          <article class="case-card">
-            <div class="case-card__top">
-              <span class="case-card__meta">Financial District, Addis Ababa · 36 Stories · 61,740 m²</span>
-              <h3>Zablon Real Estate — Mixed-Use Skyscraper</h3>
-              <dl class="case-card__dl">
-                <div class="case-card__row">
-                  <dt>Context</dt>
-                  <dd>High-density 36-story development combining institutional banking floors and luxury residential suites (2021–2023 General Manager tenure).</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Challenge</dt>
-                  <dd>Reconciling bank security isolation with private residential circulation while structuring viable upper-elevation pricing.</dd>
-                </div>
-                <div class="case-card__row">
-                  <dt>Action</dt>
-                  <dd>Oversaw land acquisition, dual-entrance floorplate separation, elevation-tiered pricing architecture, and corporate tenant profiling.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="case-card__outcome">
-              <strong>Outcome:</strong> Established feasibility benchmarks for one of the city's tallest private mixed-use towers and secured initial anchor corporate interest.
-            </div>
-          </article>
-        </div>
-
-        <p class="section-footer-link">
-          <a href="projects-showcase.html">View full portfolio library across all documented projects →</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="process" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Working process</span>
-          <h2 id="process-heading">From initial call to execution</h2>
-          <p class="muted">Every mandate is conducted directly by Leul Dereje with clear deliverables and fixed communication intervals.</p>
-        </div>
-
-        <div class="process-list">
-          <div class="process-step">
-            <div class="process-step__head">
-              <span class="process-step__num">01</span>
-              <span class="process-step__time">30 mins · No fee</span>
-            </div>
-            <h3>Discovery call</h3>
-            <p class="text-sm muted">Review your land holding, project drawings, or commercial bottleneck directly with Leul to confirm fit and screen for conflicts of interest.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-step__head">
-              <span class="process-step__num">02</span>
-              <span class="process-step__time">5–7 business days</span>
-            </div>
-            <h3>Feasibility memo</h3>
-            <p class="text-sm muted">Diagnostic review of title papers, floorplans, pricing assumptions, or JV structures, delivered as a concise written assessment.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-step__head">
-              <span class="process-step__num">03</span>
-              <span class="process-step__time">Fixed agreement</span>
-            </div>
-            <h3>Agreed scope &amp; fee</h3>
-            <p class="text-sm muted">Clear mandate letter outlining exact deliverables, target dates, decision authorities, and fee structure prior to full engagement.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-step__head">
-              <span class="process-step__num">04</span>
-              <span class="process-step__time">Weekly cadence</span>
-            </div>
-            <h3>Weekly written updates</h3>
-            <p class="text-sm muted">Hands-on coordination with architects, legal counsel, and sales staff, supported by concise weekly progress summaries.</p>
-          </div>
-        </div>
+        <a href="projects-showcase.html" class="skyline-btn section-footer-link">
+          <span class="skyline-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="skyline-text">More Projects</span>
+          <svg class="skyline-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
       </div>
     </section>
 
@@ -617,5 +660,7 @@
       });
     })();
   </script>
+  
+  <script src="assets/js/reveal.js"></script>
 </body>
 </html>

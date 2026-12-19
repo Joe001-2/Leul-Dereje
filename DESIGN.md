@@ -53,7 +53,8 @@
 ### Motion
 - Zero decorative keyframes or parallax effects.
 - Interaction transitions: `150–200ms ease` for `color`, `background-color`, `border-color`, and `box-shadow`; the WhatsApp button keeps its 500ms circular flood fill.
-- Respects `@media (prefers-reduced-motion: reduce)`.
+- Homepage stat figures count up once when each stat scrolls into view (`1500ms`, ease-out, `90ms` stagger); the settled figure is exposed to assistive tech.
+- Respects `@media (prefers-reduced-motion: reduce)`; reduced-motion users see the final figures immediately.
 
 ---
 

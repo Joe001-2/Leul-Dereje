@@ -84,8 +84,9 @@ DESIGN DIRECTION — "QUIET AUTHORITY"
   treatment. Remove the full-page background photo behind the booking form; it fights the
   form for attention.
 - Motion: at most 150–200ms hover/focus colour and shadow changes; the booking WhatsApp
-  button keeps its 500ms circular flood fill. Honour prefers-reduced-motion. No
-  scroll-triggered reveals.
+  button keeps its 500ms circular flood fill. Homepage stat figures may count up once on
+  scroll into view (ease-out, ~1.5s), with the final figure shown immediately under
+  prefers-reduced-motion. Honour prefers-reduced-motion. No other scroll-triggered reveals.
 
 CONTENT RULES
 - Above the fold on the homepage: one headline that states who he helps and with what, one

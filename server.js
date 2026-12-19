@@ -266,9 +266,9 @@ const server = http.createServer((req, res) => {
           channel: sanitizeInputString(rawData.channel, 50)
         };
 
-        if (!sanitized.name || !sanitized.summary || (!sanitized.phone && !sanitized.email)) {
+        if (!sanitized.name || (!sanitized.phone && !sanitized.email)) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          return res.end(JSON.stringify({ success: false, error: 'Name, email or phone, and project summary are required.' }));
+          return res.end(JSON.stringify({ success: false, error: 'Name and email or phone are required.' }));
         }
 
         const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
