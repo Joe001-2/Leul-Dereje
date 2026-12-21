@@ -108,7 +108,6 @@
       <div class="container booking-grid">
         <div class="intake-rail">
           <div class="intake-rail__head">
-            <span class="eyebrow">30-minute discovery call · No fee</span>
             <h1 id="booking-heading">Book a consultation</h1>
             <p class="lead">
               Share basic context on your land holding, development drawings, or sales challenge. Inquiries are reviewed personally within 24 business hours.
@@ -310,15 +309,6 @@
 
   <script>
     (function () {
-      var menu = document.getElementById('mobile-menu');
-      if (menu) {
-        menu.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            menu.removeAttribute('open');
-          });
-        });
-      }
-
       var form = document.getElementById('consultation-form');
       if (!form) return;
 
@@ -439,5 +429,6 @@
       });
     })();
   </script>
+  <script src="assets/js/mobile-menu.js"></script>
 </body>
 </html>

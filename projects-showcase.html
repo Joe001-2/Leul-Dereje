@@ -107,7 +107,6 @@
     <section class="page-header">
       <div class="container">
         <div class="page-header__inner">
-          <span class="eyebrow">Case-study library · Addis Ababa &amp; Regional Hubs</span>
           <h1>Selected work &amp; documented mandates</h1>
           <p class="lead">
             Structured record of commercial turnarounds, feasibility modeling, shareholder mediation, and new enterprise launches across 473,113 m² of Ethiopian development area.
@@ -149,7 +148,6 @@
     <section class="section" aria-labelledby="library-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Institutional engagements</span>
           <h2 id="library-heading">Twenty documented project mandates</h2>
         </div>
 
@@ -718,7 +716,6 @@
       <div class="container">
         <div class="contact-panel">
           <div class="contact-panel__copy">
-            <span class="eyebrow">Next step</span>
             <h2 id="projects-cta-heading">Working on a comparable mandate?</h2>
             <p class="muted">Share your parcel details, architectural drawings, or commercial sales challenge. Inquiries are answered directly within 24 business hours.</p>
           </div>
@@ -771,15 +768,6 @@
 
   <script>
     (function () {
-      var menu = document.getElementById('mobile-menu');
-      if (menu) {
-        menu.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            menu.removeAttribute('open');
-          });
-        });
-      }
-
       var filterButtons = document.querySelectorAll('.filter-btn');
       var cards = document.querySelectorAll('.project-entry');
       var archiveSection = document.getElementById('archive-section');
@@ -806,6 +794,7 @@
       });
     })();
   </script>
+  <script src="assets/js/mobile-menu.js"></script>
   <script src="assets/js/reveal.js"></script>
 </body>
 </html>

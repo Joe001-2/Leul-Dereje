@@ -114,7 +114,6 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <span class="eyebrow">Addis Ababa · Real Estate Advisory</span>
           <h1>Real-estate strategy, JV structuring, and sales turnaround in Addis Ababa.</h1>
           <p class="lead">
             I advise landowners, property developers, and institutional investors when urban land sits underutilized, designs miss buyer demand, or pre-sales stall. Since 2015, I have guided 17 developers across 32 developments and 473,113 m² in Ethiopia.
@@ -141,7 +140,6 @@
     <section class="section section--bordered" id="track-record" aria-labelledby="track-record-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Portfolio at a glance</span>
           <h2 id="track-record-heading">Track record across Addis Ababa developments</h2>
           <p class="muted">
             Verified engagement volume covering development oversight, feasibility auditing, joint-venture pairing, and commercial sales launches from 2015 to the present.
@@ -187,28 +185,33 @@
 
             function parse(el) {
               var text = el.textContent.trim();
-              var match = text.match(/^(\D*?)([\d,]+)(.*)$/);
+              var match = text.match(/^(\D*?)([\d,]+(?:\.\d+)?)(.*)$/);
               if (!match) return null;
 
               var digits = match[2].replace(/,/g, '');
-              var target = parseInt(digits, 10);
+              var target = parseFloat(digits);
               if (!isFinite(target)) return null;
+
+              var dot = digits.indexOf('.');
 
               return {
                 prefix: match[1],
                 target: target,
                 suffix: match[3],
-                grouped: match[2].indexOf(',') !== -1
+                grouped: match[2].indexOf(',') !== -1,
+                decimals: dot === -1 ? 0 : digits.length - dot - 1
               };
             }
 
-            function format(value, grouped) {
+            function format(value, data) {
+              if (data.decimals) return value.toFixed(data.decimals);
+
               var rounded = Math.round(value);
-              return grouped ? rounded.toLocaleString('en-US') : String(rounded);
+              return data.grouped ? rounded.toLocaleString('en-US') : String(rounded);
             }
 
             function render(el, data, value) {
-              el.textContent = data.prefix + format(value, data.grouped) + data.suffix;
+              el.textContent = data.prefix + format(value, data) + data.suffix;
             }
 
             function count(el, data) {
@@ -363,7 +366,6 @@
     <section class="section section--bordered" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Practice areas</span>
           <h2 id="services-heading">Advisory services</h2>
           <p class="lead">Focused interventions for landowners, real-estate developers, and institutional investors across eleven real-estate specializations.</p>
         </div>
@@ -528,7 +530,6 @@
         </figure>
 
         <div class="about-preview__body">
-          <span class="eyebrow">Principal</span>
           <h2 id="about-heading">Leul Dereje</h2>
           <p>
             Leul Dereje has spent over a decade working inside Addis Ababa's real-estate development industry, advancing from front-desk operations at Metropolitan Real Estate (2015–2021) to Director of Marketing &amp; Sales before serving as General Manager of Zablon Real Estate (2021–2023). In 2023 he established his independent advisory practice to help landowners, corporate developers, and investors avoid costly floorplate mistakes, misaligned JV contracts, and stalled sales launches. Every engagement is led directly by Leul rather than handed off to junior associates.
@@ -543,7 +544,6 @@
     <section class="section section--bordered" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Common questions</span>
           <h2 id="faq-heading">Practical answers before we speak</h2>
         </div>
 
@@ -597,7 +597,6 @@
       <div class="container">
         <div class="contact-panel">
           <div class="contact-panel__copy">
-            <span class="eyebrow">Next step</span>
             <h2 id="contact-heading">Schedule an introductory call</h2>
             <p class="muted">
               Send a short note about your land site, development stage, or investment objective. All inquiries are reviewed personally and answered within 24 business hours.
@@ -650,17 +649,7 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var menu = document.getElementById('mobile-menu');
-      if (!menu) return;
-      menu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          menu.removeAttribute('open');
-        });
-      });
-    })();
-  </script>
+  <script src="assets/js/mobile-menu.js"></script>
   
   <script src="assets/js/reveal.js"></script>
 </body>
